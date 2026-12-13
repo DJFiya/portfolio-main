@@ -1,40 +1,21 @@
-import { EMAIL, PROJECTS, RESUME_PDF, ROLES } from '../content'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
+import { RESUME_PDF, RESUME_PNG } from '../content'
 
 export function ResumeTools() {
   return <a className="btn" style={{ height: 30, fontSize: 13 }} href={RESUME_PDF} target="_blank" rel="noopener">Open PDF</a>
 }
 
+// Shows the real PDF. Phones can't render PDFs inside an iframe, so they get an image of the page that opens the PDF.
 export default function Resume() {
-  return (
-    <div className="cv">
-      <article className="cv-page">
-        <h3>Daevik Jain</h3>
-        <p className="contact">{EMAIL} · linkedin.com/in/daevik-jain · daevik.ca · github.com/DJFiya</p>
-        <h4>Education</h4>
-        <div className="cv-role"><span>University of Waterloo</span><span>Sep 2024 – Present</span></div>
-        <div className="cv-org">BASc in Biomedical Eng, Option in Software Eng, President Scholarship of Distinction, 3.9 GPA</div>
-        <h4>Technical skills</h4>
-        <div>
-          <b>Languages:</b> Python, TypeScript, JavaScript, C++, C, Java, SQL, Bash, HTML/CSS, MATLAB<br />
-          <b>Frameworks &amp; Libraries:</b> React, Next.js, Node.js, FastAPI, PyTorch, TensorFlow, scikit-learn, Playwright, Vercel AI SDK<br />
-          <b>Tools &amp; Technologies:</b> AWS, Docker, Terraform, PostgreSQL, Redis, MongoDB, Supabase, GitHub Actions, Linux, Datadog
-        </div>
-        <h4>Experience</h4>
-        {ROLES.slice(1).reverse().map(r => (
-          <div key={r.tick}>
-            <div className="cv-role"><span>{r.role}</span><span>{r.when}</span></div>
-            <div className="cv-org">{r.org}</div>
-            <ul>{r.points.map(p => <li key={p}>{p}</li>)}</ul>
-          </div>
-        ))}
-        <h4>Projects</h4>
-        {PROJECTS.map(p => (
-          <div key={p.id}>
-            <div className="cv-role"><span>{p.name} · {p.award}</span><span /></div>
-            <ul><li>{p.line}</li>{p.points.map(x => <li key={x}>{x}</li>)}</ul>
-          </div>
-        ))}
-      </article>
-    </div>
-  )
+  const mobile = useMediaQuery('(max-width: 820px)')
+  if (mobile) {
+    return (
+      <div className="cv">
+        <a href={RESUME_PDF} target="_blank" rel="noopener">
+          <img className="cv-img" src={RESUME_PNG} alt="Daevik Jain résumé" />
+        </a>
+      </div>
+    )
+  }
+  return <iframe className="cv-pdf" src={`${RESUME_PDF}#view=FitH&toolbar=0&navpanes=0`} title="Daevik Jain résumé" />
 }

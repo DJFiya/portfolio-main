@@ -42,7 +42,7 @@ export const ROLES: Role[] = [
   { tick: 'Biomech', role: 'Machine Learning Engineer', org: 'Biomechatronic Design Team · Waterloo, ON', when: 'Sep 2024 – Apr 2025', points: ['Built a TensorFlow pipeline classifying 8 hand gestures from wavelet-denoised EMG at 91.6% test accuracy.', 'Developed a Matplotlib + Tkinter tool for real-time EMG signal visualization, used by the team for debugging.'] },
   { tick: 'RideCo', role: 'Software Engineer in Test', org: 'RideCo On-Demand Transit · Waterloo, ON', when: 'May 2025 – Aug 2025', points: ['Shipped Python/Django features for a production AI transit agent across behaviour, routing, and admin configuration.', 'Reduced LLM costs by 70% via dynamic model routing, prompt token optimization, and context window tuning.', 'Built an LLM eval framework (simulated users, LLM judge, tool-call judge) that gated agent changes before release.'] },
   { tick: 'Relay', role: 'QA Engineer', org: 'Relay Financial · Toronto, ON', when: 'Jan 2026 – Apr 2026', points: ['Engineered an AWS Lambda test account generator with DynamoDB and S3, saving $25K in annual testing costs.', 'Developed a React/Vue.js/TypeScript platform powering bug bashes and release workflows for 80+ engineers.', 'Built GitHub Actions and Jira integrations to automate test tracking and bug reporting, saving 5+ hours/week.'] },
-  { tick: 'Courtyard AI', role: 'Software Engineer', org: 'Courtyard AI · Toronto, ON', when: 'Sep 2026 – Present', points: ['Designed a durable scheduling engine that runs recurring AI agent tasks for business owners at under 6¢ per run.', 'Built isolated per-user sandboxes on Modal so the agent can safely run code and edit files, passing 18/18 evals.', 'Rebuilt browser-agent recovery so failed steps resume instead of silently stalling, eliminating 64 audited stalls.', 'Built an end-to-end eval suite testing the live agent on 52 scenarios with an LLM judge panel, catching 5 launch bugs.'] },
+  { tick: 'Courtyard AI', role: 'Software Engineer', org: 'Courtyard AI · Toronto, ON', when: 'Sep 2026 – Present', points: ['Built isolated per-user Modal sandboxes so a text-message AI agent can safely run code and edit files.', 'Designed the durable scheduling engine that runs the agent’s recurring tasks unattended for under 6¢ each.', 'Shipped native QuickBooks, Shopify, Google and Meta Ads integrations so the agent can send invoices and run ads.', 'Created the observability console the engineering team uses to debug every production conversation, job and failure.'] },
 ]
 
 export const EMAIL = 'daevikjain@gmail.com'
@@ -56,6 +56,7 @@ export const CONTACTS: [string, string, string][] = [
 ]
 
 export const RESUME_PDF = '/resume/swe_resume.pdf'
+export const RESUME_PNG = '/resume/swe_resume.png'
 
 // The first is the default
 export const WALLS: [string, string][] = [
