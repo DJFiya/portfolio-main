@@ -23,10 +23,10 @@ export default function Projects({ arg, argKey }: AppProps) {
     <div className="folio">
       <div className="gallery">
         <p className="gallery-count">{PROJECTS.length} projects · {PROJECTS.filter(x => x.award === 'Winner').length} hackathon wins</p>
-        <div className="tiles">
+        <div className="proj-grid">
           {PROJECTS.map(x => (
-            <button key={x.id} type="button" className="tile" aria-pressed={x.id === sel} onClick={() => setSel(x.id)}>
-              <span className="thumb"><ObjectIcon id={x.id} size={104} /></span>
+            <button key={x.id} type="button" className="proj" aria-pressed={x.id === sel} onClick={() => setSel(x.id)}>
+              <span className="proj-art"><ObjectIcon id={x.id} size={104} /></span>
               <b>{x.name}</b>
               <span>{[x.award, x.event].filter(Boolean).join(' · ')}</span>
             </button>
@@ -34,7 +34,7 @@ export default function Projects({ arg, argKey }: AppProps) {
         </div>
       </div>
       <article className="preview" aria-live="polite">
-        <span className="thumb"><ObjectIcon id={p.id} size={132} /></span>
+        <span className="proj-art"><ObjectIcon id={p.id} size={132} /></span>
         <h3>{p.name}</h3>
         <p className="preview-award">
           {p.award && <><mark className={p.award === 'Winner' ? 'won' : ''}>{p.award}</mark> · </>}{p.event}
