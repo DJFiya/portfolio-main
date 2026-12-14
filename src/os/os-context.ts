@@ -29,8 +29,6 @@ export type OsApi = {
   resetDesk: () => void
   restore: (id: string) => void
   trashed: string[]
-  // Returns sips left, or null when the mug is in the Trash
-  sip: () => number | null
 }
 
 export const OsContext = createContext<OsApi | null>(null)

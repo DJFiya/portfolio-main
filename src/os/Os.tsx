@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { APPS, DOCK } from './apps'
 import { WALLS } from './content'
-import { MUG_SIPS, useDesktopState } from './desktop-state'
+import { useDesktopState } from './desktop-state'
 import DesktopItems from './DesktopItems'
 import { ObjectIcon } from './objects'
 import MenuStatus from './MenuStatus'
@@ -16,8 +16,6 @@ export default function Os() {
   const [state, setState] = useDesktopState()
   const [wins, setWins] = useState<Win[]>([])
   const [desk, setDesk] = useState({ w: 0, h: 0 })
-  const [sips, setSips] = useState(0)
-  const [blink, setBlink] = useState(0)
   const [ctx, setCtx] = useState<{ x: number; y: number } | null>(null)
   const deskRef = useRef<HTMLElement>(null)
   const zTop = useRef(100)
@@ -66,20 +64,8 @@ export default function Os() {
   const visible = wins.filter(w => !w.min && !w.closing)
   const top = visible.reduce<Win | null>((m, w) => (!m || w.z > m.z ? w : m), null)
 
-  const sip = useCallback(() => {
-    if (state.trashed.includes('mug')) return null
-    const next = Math.min(MUG_SIPS, sips + 1)
-    setSips(next)
-    if (next === MUG_SIPS) {
-      setBlink(b => b + 1)
-      setTimeout(() => setSips(0), 480)
-    }
-    return MUG_SIPS - next
-  }, [sips, state.trashed])
-
   const api: OsApi = useMemo(() => ({
     open,
-    sip,
     appIds: Object.keys(APPS).filter(k => !APPS[k].hidden),
     wall: state.wall,
     trashed: state.trashed,
@@ -91,7 +77,7 @@ export default function Os() {
       delete pos[id]
       return { ...s, pos, trashed: s.trashed.filter(x => x !== id) }
     }),
-  }), [open, sip, state.wall, state.trashed, setState])
+  }), [open, state.wall, state.trashed, setState])
 
   useEffect(() => {
     normalizeUrl()
@@ -162,7 +148,7 @@ export default function Os() {
             <p>BME / SE @ University of Waterloo | 3x Hackathon Winner / Finalist</p>
           </div>
           {desk.w > 0 && (
-            <DesktopItems state={state} setState={setState} desk={desk} mobile={mobile} sips={sips} onSip={sip} onOpen={open} />
+            <DesktopItems state={state} setState={setState} desk={desk} mobile={mobile} onOpen={open} />
           )}
           <div id="wins">
             {wins.map(w => (
@@ -208,7 +194,6 @@ export default function Os() {
               </div>
             </div>
           )}
-          {blink > 0 && <div id="blink" key={blink} className="on" aria-hidden="true" onAnimationEnd={() => setBlink(0)}><i className="t" /><i className="b" /></div>}
         </main>
       </div>
     </OsContext.Provider>

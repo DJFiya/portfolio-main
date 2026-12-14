@@ -162,17 +162,3 @@ export function ObjectIcon({ id, size = 56 }: { id: string; size?: number }) {
     </svg>
   )
 }
-
-// The mug drops its coffee level and steam as it is drunk
-export function MugObject({ fill, size = 56 }: { fill: number; size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
-      {fill > 0 && <path className="steam" d="M17 4c-2 2 2 3 0 5M23 4c-2 2 2 3 0 5M29 4c-2 2 2 3 0 5" fill="none" stroke="#F4F1EA" strokeWidth="1.8" strokeLinecap="round" opacity=".65" />}
-      <path d="M34 19h3a6 6 0 0 1 0 12h-3" fill="none" stroke="#DDD8CB" strokeWidth="3.5" />
-      <path d="M10 14h24v19a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z" fill="#F4F1EA" />
-      <path d="M27 14h7v19a8 8 0 0 1-8 8h-1a8 8 0 0 0 2-8z" fill="#DDD8CB" />
-      <ellipse cx="22" cy="14" rx="12" ry="2.8" fill="#8A8476" />
-      <ellipse cx="22" cy="14" rx={12 * fill} ry={2.8 * fill} fill="#6B4428" />
-    </svg>
-  )
-}

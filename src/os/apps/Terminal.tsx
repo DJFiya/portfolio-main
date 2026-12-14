@@ -28,7 +28,7 @@ export default function Terminal() {
     const [verb, ...rest] = lc.split(/\s+/), arg = rest.join(' ')
     if (!cmd) { /* blank line, just echo the prompt */ }
     else if (verb === 'clear') { setLines([]); return }
-    else if (verb === 'help') say('about · ls · open <app> · projects · career · contact · launch <project> · sip · wallpaper <name> · clear\napps: ' + os.appIds.join(', '))
+    else if (verb === 'help') say('about · ls · open <app> · projects · career · contact · launch <project> · wallpaper <name> · clear\napps: ' + os.appIds.join(', '))
     else if (verb === 'about') say('Daevik Jain\nrole       Software Engineer, Courtyard AI\nschool     University of Waterloo, BME with the SE option\nstanding   3.9 GPA\nfocus      AI agents, evals, infrastructure')
     else if (verb === 'ls') say('Projects/  Career/  Games/  resume.pdf')
     else if (verb === 'open') {
@@ -42,11 +42,6 @@ export default function Terminal() {
       const p = PROJECTS.find(x => x.id === arg || x.name.toLowerCase() === arg)
       if (p) { os.open('projects', { id: p.id } satisfies LaunchArg); say('opened ' + p.name, 'ok') }
       else say('launch: pick one of ' + PROJECTS.map(x => x.id).join(', '), 'warn')
-    }
-    else if (verb === 'sip') {
-      const left = os.sip()
-      if (left === null) say('The mug is in the Trash.', 'warn')
-      else say(left === 0 ? 'Mug empty. Blink and it refills.' : `${left} sips left.`, 'ok')
     }
     else if (verb === 'wallpaper') {
       const i = WALLS.findIndex(x => x[0].toLowerCase() === arg)

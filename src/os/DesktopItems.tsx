@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { CloseGlyph } from './icons'
-import { MugObject, ObjectIcon } from './objects'
-import { defaultPos, ITEMS, MUG_SIPS, type DesktopState, type Point } from './desktop-state'
+import { ObjectIcon } from './objects'
+import { defaultPos, ITEMS, type DesktopState, type Point } from './desktop-state'
 
 const overlaps = (a: DOMRect, b: DOMRect) => !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom)
 
@@ -103,16 +103,6 @@ function Draggable({ id, pos, z, trashable, desk, disabled, trashEl, setHot, onD
   )
 }
 
-function Mug({ sips }: { sips: number }) {
-  const left = MUG_SIPS - sips
-  return (
-    <span className="icon">
-      <span className="tile"><MugObject fill={left / MUG_SIPS} /></span>
-      {left > 0 ? `${left} sip${left === 1 ? '' : 's'} left` : 'Refilling…'}
-    </span>
-  )
-}
-
 // contentEditable stays uncontrolled so typing never resets the caret
 function NoteText({ text, onChange }: { text: string; onChange: (t: string) => void }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -125,12 +115,10 @@ type Props = {
   setState: (fn: (s: DesktopState) => DesktopState) => void
   desk: { w: number; h: number }
   mobile: boolean
-  sips: number
-  onSip: () => void
   onOpen: (app: string) => void
 }
 
-export default function DesktopItems({ state, setState, desk, mobile, sips, onSip, onOpen }: Props) {
+export default function DesktopItems({ state, setState, desk, mobile, onOpen }: Props) {
   const trashRef = useRef<HTMLElement | null>(null)
   const [hot, setHot] = useState(false)
   const trashEl = () => trashRef.current
@@ -149,21 +137,19 @@ export default function DesktopItems({ state, setState, desk, mobile, sips, onSi
           z={10}
           delay={i * 40}
           trashable={it.trashable}
-          label={it.id === 'mug' ? 'Sip the coffee' : it.label}
+          label={it.label}
           onDrop={drop(it.id)}
           onTrash={trash(it.id)}
-          onClick={it.id === 'mug' ? onSip : () => it.app && onOpen(it.app)}
+          onClick={() => it.app && onOpen(it.app)}
           {...common}
         >
-          {it.icon ? (
-            <span
-              ref={it.id === 'trash' ? (n => { trashRef.current = n }) : undefined}
-              className={['icon', it.id === 'trash' && 'trash', it.id === 'trash' && hot && 'hot'].filter(Boolean).join(' ')}
-            >
-              <span className="tile"><ObjectIcon id={it.id} /></span>
-              {it.label}
-            </span>
-          ) : <Mug sips={sips} />}
+          <span
+            ref={it.id === 'trash' ? (n => { trashRef.current = n }) : undefined}
+            className={['icon', it.id === 'trash' && 'trash', it.id === 'trash' && hot && 'hot'].filter(Boolean).join(' ')}
+          >
+            <span className="tile"><ObjectIcon id={it.id} /></span>
+            {it.label}
+          </span>
         </Draggable>
       ))}
       {state.notes.map((n, i) => {

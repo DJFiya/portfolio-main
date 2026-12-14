@@ -73,20 +73,11 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .item:active .icon .tile { transform: scale(0.95); }
 .icon.trash.hot { background: rgba(255, 255, 255, 0.16); }
 .icon.trash.hot .tile { transform: scale(1.1); }
-.icon .steam { animation: steam 2.2s ease-in-out infinite; }
-@keyframes steam { 0%, 100% { opacity: 0.35; transform: translateY(1px); } 50% { opacity: 1; transform: translateY(-1px); } }
 .sticky { width: 230px; min-height: 140px; background: #F6E58D; color: #2B2A1E; border-radius: 3px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; text-align: left; }
 .sticky .grip { height: 22px; cursor: grab; display: flex; justify-content: flex-end; align-items: center; padding: 0 4px; }
 .sticky .grip button { width: 22px; height: 22px; border: 0; background: transparent; border-radius: 4px; cursor: pointer; display: grid; place-items: center; opacity: 0.55; }
 .sticky .grip button:hover { opacity: 1; background: rgba(0, 0, 0, 0.08); }
 .sticky .text { flex: 1; padding: 2px 14px 14px; font-size: 15px; line-height: 1.45; outline: none; cursor: text; white-space: pre-wrap; }
-#blink { position: absolute; inset: 0; pointer-events: none; z-index: 9000; display: none; }
-#blink.on { display: block; }
-#blink i { position: absolute; left: 0; right: 0; height: 51%; background: #050605; }
-#blink .t { top: 0; animation: lid-top 1000ms var(--move) both; }
-#blink .b { bottom: 0; animation: lid-bot 1000ms var(--move) both; }
-@keyframes lid-top { 0% { transform: translateY(-101%); } 40%, 60% { transform: none; } 100% { transform: translateY(-101%); } }
-@keyframes lid-bot { 0% { transform: translateY(101%); } 40%, 60% { transform: none; } 100% { transform: translateY(101%); } }
 
 /* ---------- windows ---------- */
 .win { position: absolute; display: flex; flex-direction: column; background: var(--win); border-radius: 11px; overflow: hidden; box-shadow: 0 22px 60px rgba(4, 16, 12, 0.48), 0 2px 8px rgba(4, 16, 12, 0.22); animation: win-in 200ms var(--ease) both; min-width: 300px; min-height: 200px; }
@@ -177,7 +168,6 @@ a { color: var(--accent); text-underline-offset: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
-  .icon .steam { animation: none; }
   /* Clouds hold still at their spread-out starting points */
   .cloud { animation-duration: 160s !important; animation-play-state: paused; }
 }
