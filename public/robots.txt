@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.daevik.ca/sitemap.xml
+Sitemap: https://daevik.ca/sitemap.xml
