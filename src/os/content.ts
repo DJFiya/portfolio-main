@@ -14,10 +14,12 @@ export type Project = {
 }
 
 export type Role = {
-  tick: string
+  id: string
   role: string
   org: string
+  place: string
   when: string
+  kind: string
   points: string[]
 }
 
@@ -36,13 +38,13 @@ export const PROJECTS: Project[] = [
     stack: ['Python', 'C', 'QNX', 'TwelveLabs', 'Embedded'], links: [['Devpost', 'https://devpost.com/software/aura-gpnklq']], apo: 0.52, turn: 0.62 },
 ]
 
-// Oldest first: the Career fader runs left to right through time
+// Newest first, as the Career sidebar lists them; the degree sits under Education
 export const ROLES: Role[] = [
-  { tick: 'Waterloo', role: 'University of Waterloo', org: 'BASc Biomedical Engineering, Software Engineering option', when: 'Sep 2024 – Present', points: ['3.9 GPA, President’s Scholarship of Distinction.'] },
-  { tick: 'Biomech', role: 'Machine Learning Engineer', org: 'Biomechatronic Design Team · Waterloo, ON', when: 'Sep 2024 – Apr 2025', points: ['Built a TensorFlow pipeline classifying 8 hand gestures from wavelet-denoised EMG at 91.6% test accuracy.', 'Developed a Matplotlib + Tkinter tool for real-time EMG signal visualization, used by the team for debugging.'] },
-  { tick: 'RideCo', role: 'Software Engineer in Test', org: 'RideCo On-Demand Transit · Waterloo, ON', when: 'May 2025 – Aug 2025', points: ['Shipped Python/Django features for a production AI transit agent across behaviour, routing, and admin configuration.', 'Reduced LLM costs by 70% via dynamic model routing, prompt token optimization, and context window tuning.', 'Built an LLM eval framework (simulated users, LLM judge, tool-call judge) that gated agent changes before release.'] },
-  { tick: 'Relay', role: 'QA Engineer', org: 'Relay Financial · Toronto, ON', when: 'Jan 2026 – Apr 2026', points: ['Engineered an AWS Lambda test account generator with DynamoDB and S3, saving $25K in annual testing costs.', 'Developed a React/Vue.js/TypeScript platform powering bug bashes and release workflows for 80+ engineers.', 'Built GitHub Actions and Jira integrations to automate test tracking and bug reporting, saving 5+ hours/week.'] },
-  { tick: 'Courtyard AI', role: 'Software Engineer', org: 'Courtyard AI · Toronto, ON', when: 'Sep 2026 – Present', points: ['Built isolated per-user Modal sandboxes so a text-message AI agent can safely run code and edit files.', 'Designed the durable scheduling engine that runs the agent’s recurring tasks unattended for under 6¢ each.', 'Shipped native QuickBooks, Shopify, Google and Meta Ads integrations so the agent can send invoices and run ads.', 'Created the observability console the engineering team uses to debug every production conversation, job and failure.'] },
+  { id: 'courtyard', role: 'Software Engineer', org: 'Courtyard AI', place: 'Toronto, ON', when: 'Sep 2026 – Present', kind: 'Current role', points: ['Built isolated per-user Modal sandboxes so a text-message AI agent can safely run code and edit files.', 'Designed the durable scheduling engine that runs the agent’s recurring tasks unattended for under 6¢ each.', 'Shipped native QuickBooks, Shopify, Google and Meta Ads integrations so the agent can send invoices and run ads.', 'Created the observability console the engineering team uses to debug every production conversation, job and failure.'] },
+  { id: 'relay', role: 'QA Engineer', org: 'Relay Financial', place: 'Toronto, ON', when: 'Jan 2026 – Apr 2026', kind: 'Co-op', points: ['Engineered an AWS Lambda test account generator with DynamoDB and S3, saving $25K in annual testing costs.', 'Developed a React/Vue.js/TypeScript platform powering bug bashes and release workflows for 80+ engineers.'] },
+  { id: 'rideco', role: 'Software Engineer in Test', org: 'RideCo On-Demand Transit', place: 'Waterloo, ON', when: 'May 2025 – Aug 2025', kind: 'Co-op', points: ['Built an LLM eval framework (simulated users, LLM judge, tool-call judge) that gated agent changes before release.', 'Shipped Python/Django features for a production AI transit agent across behaviour, routing, and admin configuration.', 'Reduced LLM costs by 70% via dynamic model routing, prompt token optimization, and context window tuning.'] },
+  { id: 'biomech', role: 'Machine Learning Engineer', org: 'Biomechatronic Design Team', place: 'Waterloo, ON', when: 'Sep 2024 – Apr 2025', kind: 'Design team', points: ['Built a TensorFlow pipeline that denoised EMG with wavelets and classified 8 hand gestures at 91.6% test accuracy.', 'Developed a Matplotlib + Tkinter tool for real-time EMG signal visualization, used by the team for debugging.'] },
+  { id: 'waterloo', role: 'BASc Biomedical Engineering, Software Engineering option', org: 'University of Waterloo', place: 'Waterloo, ON', when: 'Sep 2024 – Present', kind: 'Degree', points: ['3.9 GPA.', 'President’s Scholarship of Distinction.'] },
 ]
 
 export const EMAIL = 'daevikjain@gmail.com'

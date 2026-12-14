@@ -18,7 +18,7 @@ export const APPS: Record<string, AppDef> = {
   games: { title: 'Games', icon: 'folder', w: 520, h: 300, Component: Games },
   music: { title: 'Music', icon: 'music', family: 'media', w: 760, h: 420, Component: Music },
   projects: { title: 'Projects', icon: 'projects', family: 'instrument', w: 1000, h: 620, Component: Projects },
-  career: { title: 'Career', icon: 'career', family: 'instrument', w: 980, h: 600, Component: Career },
+  career: { title: 'Career', icon: 'career', w: 900, h: 520, Component: Career },
   cinema: { title: 'Cinema', icon: 'cinema', family: 'media', w: 900, h: 540, Component: Cinema },
   contact: { title: 'Contact', icon: 'contact', family: 'instrument', w: 640, h: 470, Component: Contact },
   resume: { title: 'Résumé', icon: 'resume', family: 'doc', w: 840, h: 640, tools: createElement(ResumeTools), Component: Resume },

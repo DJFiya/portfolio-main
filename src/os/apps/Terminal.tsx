@@ -36,7 +36,7 @@ export default function Terminal() {
       else say(`open: no app called "${arg}". Type help.`, 'warn')
     }
     else if (verb === 'projects') say(PROJECTS.map(p => `${p.name.padEnd(9)} ${p.award}`).join('\n'))
-    else if (verb === 'career') say(ROLES.slice(1).reverse().map(r => `${r.when.padEnd(20)} ${r.role}, ${r.org.split(' · ')[0]}`).join('\n'))
+    else if (verb === 'career') say(ROLES.filter(r => r.kind !== 'Degree').map(r => `${r.when.padEnd(20)} ${r.role}, ${r.org}`).join('\n'))
     else if (verb === 'contact') say(CONTACTS.map(([l, t]) => `${l.padEnd(9)} ${t}`).join('\n'))
     else if (verb === 'launch') {
       const p = PROJECTS.find(x => x.id === arg || x.name.toLowerCase() === arg)

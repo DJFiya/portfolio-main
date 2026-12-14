@@ -1,83 +1,41 @@
-import { useEffect, useRef, useState } from 'react'
-import { useMediaQuery } from '../../hooks/useMediaQuery'
+import { useState } from 'react'
 import { ROLES } from '../content'
-import { Report, type Line } from './Instrument'
-import { AMB, grid, padOf, PH, PH2, sizeCanvas, useCanvasResize, type Screen } from './screen'
-import './instrument.css'
+import './folio.css'
 
-const LAST = ROLES.length - 1
+const GROUPS = [['Work', ROLES.filter(r => r.kind !== 'Degree')], ['Education', ROLES.filter(r => r.kind === 'Degree')]] as const
 
-// The track: a rising wave across the screen, u from 0 (first role) to 1 (latest)
-function pt(g: Screen, u: number) {
-  const p = padOf(g), x = p.l + (g.W - p.l - p.r) * u, mid = p.t + (g.H - p.t - p.b) / 2, amp = (g.H - p.t - p.b) * 0.32
-  return [x, mid - Math.sin(u * Math.PI * 2.2 + 0.4) * amp * (0.55 + u * 0.45)]
-}
-
-function draw(cv: HTMLCanvasElement, shown: number) {
-  const g = sizeCanvas(cv), { c, D } = g
-  grid(g)
-  c.lineWidth = 2 * D; c.strokeStyle = PH2 + '0.55)'; c.setLineDash([6 * D, 6 * D]); c.beginPath()
-  for (let i = 0; i <= 200; i++) { const [x, y] = pt(g, i / 200); if (i) c.lineTo(x, y); else c.moveTo(x, y) }
-  c.stroke(); c.setLineDash([])
-  const u = shown / LAST
-  c.strokeStyle = AMB; c.lineWidth = 3 * D; c.beginPath()
-  for (let i = 0; i <= 200 * u; i++) { const [x, y] = pt(g, i / 200); if (i) c.lineTo(x, y); else c.moveTo(x, y) }
-  c.stroke()
-  ROLES.forEach((r, i) => {
-    const [x, y] = pt(g, i / LAST), on = Math.round(shown) === i
-    c.fillStyle = i <= shown + 0.01 ? AMB : '#2B3A31'
-    c.beginPath(); c.arc(x, y, (on ? 7 : 5) * D, 0, Math.PI * 2); c.fill()
-    c.textAlign = i === 0 ? 'left' : i === LAST ? 'right' : 'center'
-    const ly = y + (Math.sin((i / LAST) * Math.PI * 2.2 + 0.4) > 0 ? -18 : 28) * D
-    c.fillStyle = on ? '#FFF' : PH; c.font = `${on ? 600 : 500} ${13 * D}px 'JetBrains Mono', monospace`; c.fillText(r.tick, x, ly)
-    c.fillStyle = PH2 + '0.9)'; c.font = `${11 * D}px 'JetBrains Mono', monospace`; c.fillText(r.when.split(' – ')[0], x, ly + 15 * D)
-  })
-  const [cx, cy] = pt(g, u)
-  c.strokeStyle = '#FFF'; c.lineWidth = 2 * D; c.beginPath(); c.arc(cx, cy, 11 * D, 0, Math.PI * 2); c.stroke()
-}
+const Pin = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></svg>
+const Cal = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+const Bag = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
 
 export default function Career() {
-  const reduce = useMediaQuery('(prefers-reduced-motion: reduce)')
-  const [pos, setPos] = useState(LAST)
-  const cv = useRef<HTMLCanvasElement>(null)
-  // Where the marker is drawn; eases toward pos
-  const shown = useRef(LAST)
-
-  useCanvasResize(cv, () => { if (cv.current) draw(cv.current, shown.current) })
-
-  useEffect(() => {
-    let raf = 0
-    const step = () => {
-      const d = pos - shown.current
-      shown.current = reduce || Math.abs(d) < 0.01 ? pos : shown.current + d * 0.16
-      if (cv.current) draw(cv.current, shown.current)
-      if (shown.current !== pos) raf = requestAnimationFrame(step)
-    }
-    step()
-    return () => cancelAnimationFrame(raf)
-  }, [pos, reduce])
-
-  const r = ROLES[pos]
-  const lines: Line[] = [['h', r.role], ['a', r.org], ['k', r.when], ['', ''], ...r.points.map((p): Line => ['', '— ' + p])]
+  const [sel, setSel] = useState(ROLES[0].id)
+  const r = ROLES.find(x => x.id === sel) ?? ROLES[0]
   return (
-    <div className="ins">
-      <div className="ins-screens">
-        <div className="scr" style={{ minHeight: 260 }}>
-          <h3>Career track</h3>
-          <canvas ref={cv} aria-hidden="true" />
-        </div>
-        <Report title={'Role · ' + r.tick} lines={lines} />
-      </div>
-      <div className="hw">
-        <span className="plate">Career</span>
-        <div className="fader">
-          <label className="cap" htmlFor="career-fader">Slide along the track</label>
-          <input type="range" id="career-fader" min={0} max={LAST} step={1} value={pos} aria-valuetext={r.tick} onChange={e => setPos(+e.target.value)} />
-          <div className="ticks">
-            {ROLES.map((x, i) => <button key={x.tick} type="button" className={i === pos ? 'sel' : ''} onClick={() => setPos(i)}>{x.tick}</button>)}
+    <div className="folio">
+      <nav className="folio-side" aria-label="Roles">
+        {GROUPS.map(([label, roles]) => (
+          <div key={label} className="folio-group">
+            <h3>{label}</h3>
+            {roles.map(x => (
+              <button key={x.id} type="button" className="folio-item" aria-pressed={x.id === sel} onClick={() => setSel(x.id)}>
+                <b>{x.org}</b><span>{x.role}</span>
+              </button>
+            ))}
           </div>
-        </div>
-      </div>
+        ))}
+      </nav>
+      <article className="folio-main">
+        <h3>{r.role}</h3>
+        <p className="folio-org">{r.org}</p>
+        <dl className="folio-meta">
+          <div><dt><Pin />Location</dt><dd>{r.place}</dd></div>
+          <div><dt><Cal />Dates</dt><dd>{r.when}</dd></div>
+          <div><dt><Bag />Type</dt><dd>{r.kind}</dd></div>
+        </dl>
+        <h4>{r.kind === 'Degree' ? 'Highlights' : 'What I did'}</h4>
+        <ul>{r.points.map(p => <li key={p}>{p}</li>)}</ul>
+      </article>
     </div>
   )
 }
