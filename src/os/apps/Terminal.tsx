@@ -35,12 +35,12 @@ export default function Terminal() {
       if (os.appIds.includes(arg)) { os.open(arg); say('opened ' + arg, 'ok') }
       else say(`open: no app called "${arg}". Type help.`, 'warn')
     }
-    else if (verb === 'projects') say(PROJECTS.map(p => `${p.name.padEnd(9)} ${p.award}`).join('\n'))
+    else if (verb === 'projects') say(PROJECTS.map(p => `${p.name.padEnd(14)} ${[p.award, p.event].filter(Boolean).join(' · ')}`).join('\n'))
     else if (verb === 'career') say(ROLES.filter(r => r.kind !== 'Degree').map(r => `${r.when.padEnd(20)} ${r.role}, ${r.org}`).join('\n'))
     else if (verb === 'contact') say(CONTACTS.map(([l, t]) => `${l.padEnd(9)} ${t}`).join('\n'))
     else if (verb === 'launch') {
       const p = PROJECTS.find(x => x.id === arg || x.name.toLowerCase() === arg)
-      if (p) { os.open('projects', { id: p.id, launch: true } satisfies LaunchArg); say('launching ' + p.name, 'ok') }
+      if (p) { os.open('projects', { id: p.id } satisfies LaunchArg); say('opened ' + p.name, 'ok') }
       else say('launch: pick one of ' + PROJECTS.map(x => x.id).join(', '), 'warn')
     }
     else if (verb === 'sip') {

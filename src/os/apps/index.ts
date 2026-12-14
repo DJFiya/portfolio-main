@@ -17,7 +17,7 @@ export const APPS: Record<string, AppDef> = {
   bossrush: { title: 'Boss Rush', icon: 'sword', family: 'media', hidden: true, w: 820, h: 560, Component: BossRush },
   games: { title: 'Games', icon: 'folder', w: 520, h: 300, Component: Games },
   music: { title: 'Music', icon: 'music', family: 'media', w: 760, h: 420, Component: Music },
-  projects: { title: 'Projects', icon: 'projects', family: 'instrument', w: 1000, h: 620, Component: Projects },
+  projects: { title: 'Projects', icon: 'projects', w: 1000, h: 620, Component: Projects },
   career: { title: 'Career', icon: 'career', w: 900, h: 520, Component: Career },
   cinema: { title: 'Cinema', icon: 'cinema', family: 'media', w: 900, h: 540, Component: Cinema },
   contact: { title: 'Contact', icon: 'contact', family: 'instrument', w: 640, h: 470, Component: Contact },

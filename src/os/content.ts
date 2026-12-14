@@ -1,16 +1,14 @@
 export type Project = {
   id: string
   name: string
-  color: string
+  event: string
+  // Winner, Semifinalist, or empty when the project placed nowhere or was not built at a hackathon
   award: string
   prize: string
   line: string
   points: string[]
   stack: string[]
   links: [string, string][]
-  // Shape of the ascent plot: apoapsis height and where the gravity turn ends (0–1)
-  apo: number
-  turn: number
 }
 
 export type Role = {
@@ -24,18 +22,21 @@ export type Role = {
 }
 
 export const PROJECTS: Project[] = [
-  { id: 'avesia', name: 'Avesia', color: '#1B3A6B', award: 'Winner · NexHacks', prize: '$1k New York trip and a billboard', line: 'No-code platform for composing and deploying real-time AI surveillance pipelines.',
+  { id: 'avesia', name: 'Avesia', event: 'NexHacks', award: 'Winner', prize: '$1k New York trip and a billboard', line: 'No-code platform for composing and deploying real-time AI surveillance pipelines.',
     points: ['Full-stack React + FastAPI + MongoDB app with a Gemini-powered vision agent and REST API.', 'OpenCV motion detection gates vision API calls to frames with movement.'],
-    stack: ['React', 'FastAPI', 'Python', 'MongoDB', 'OpenCV', 'Tailwind'], links: [['Devpost', 'https://devpost.com/software/avesia']], apo: 0.82, turn: 0.42 },
-  { id: 'compass', name: 'Compass', color: '#1F5132', award: 'Winner · QHacks', prize: '', line: 'AI civic dashboard that queries 137k+ service requests and writes data-backed analytical reports.',
+    stack: ['React', 'FastAPI', 'Python', 'MongoDB', 'OpenCV', 'Tailwind'], links: [['Devpost', 'https://devpost.com/software/avesia']] },
+  { id: 'compass', name: 'Compass', event: 'QHacks', award: 'Winner', prize: '', line: 'AI civic dashboard that queries 137k+ service requests and writes data-backed analytical reports.',
     points: ['RAG pipeline on FastAPI, Supabase and pgvector, with a Gemini agent for trend analysis.', 'UMAP projects 768-dimension embeddings into an interactive 3D cluster view.'],
-    stack: ['FastAPI', 'pgvector', 'Supabase', 'PostgreSQL', 'React', 'scikit-learn'], links: [['Live site', 'https://compass-queens.vercel.app']], apo: 0.7, turn: 0.55 },
-  { id: 'blurr', name: 'Blurr', color: '#6B1E2A', award: 'Semifinalist · Hack the North', prize: '', line: 'Real-time privacy shield that detects and blurs sensitive information in live video streams.',
+    stack: ['FastAPI', 'pgvector', 'Supabase', 'PostgreSQL', 'React', 'scikit-learn'], links: [['Live site', 'https://compass-queens.vercel.app']] },
+  { id: 'blurr', name: 'Blurr', event: 'Hack the North', award: 'Semifinalist', prize: '', line: 'Real-time privacy shield that detects and blurs sensitive information in live video streams.',
     points: ['Low-latency YOLOv8, OpenCV and WebRTC pipeline with sub-100ms in-memory redaction.'],
-    stack: ['FastAPI', 'OpenCV', 'WebRTC', 'React', 'Python', 'TypeScript'], links: [['Devpost', 'https://devpost.com/software/blurr']], apo: 0.6, turn: 0.35 },
-  { id: 'solari', name: 'Solari', color: '#6E4A0E', award: 'HackThe6ix', prize: '', line: 'AI assistive wearable with real-time audio and haptic feedback for people who are visually impaired.',
+    stack: ['FastAPI', 'OpenCV', 'WebRTC', 'React', 'Python', 'TypeScript'], links: [['Devpost', 'https://devpost.com/software/blurr']] },
+  { id: 'solari', name: 'Solari', event: 'Hack the 6ix', award: '', prize: '', line: 'AI assistive wearable with real-time audio and haptic feedback for people who are visually impaired.',
     points: ['Multimodal pipeline with TwelveLabs and Gemini for real-time scene analysis and narration.', 'Dual Raspberry Pi system isolating QNX for sensors and Linux for AI inference.'],
-    stack: ['Python', 'C', 'QNX', 'TwelveLabs', 'Embedded'], links: [['Devpost', 'https://devpost.com/software/aura-gpnklq']], apo: 0.52, turn: 0.62 },
+    stack: ['Python', 'C', 'QNX', 'TwelveLabs', 'Embedded'], links: [['Devpost', 'https://devpost.com/software/aura-gpnklq']] },
+  { id: 'platformer', name: 'AI Platformer', event: 'Side project', award: '', prize: '', line: '2D platformer with a C++/LibTorch reinforcement learning agent that learns to beat parkour levels.',
+    points: ['Trained an agent with separate outputs for jump and movement decisions.', 'Redesigned the reward function to discourage repetitive movements and reward progress through the level.'],
+    stack: ['LibTorch', 'C++', 'SFML'], links: [['GitHub', 'https://github.com/DJFiya/Droid-Drifter']] },
 ]
 
 // Newest first, as the Career sidebar lists them; the degree sits under Education

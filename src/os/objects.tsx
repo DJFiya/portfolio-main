@@ -98,6 +98,51 @@ const ART: Record<string, (stripes: string) => ReactNode> = {
     <rect x="25.5" y="16" width="10" height="6" rx="1.5" fill="#E9E4D7" />
     <rect x="25.5" y="18.3" width="10" height="1.4" fill="#2A2E31" />
   </>,
+  // Project thumbnails, drawn on a 120×96 board scaled into the 48 grid
+  avesia: () => <g transform="translate(0 4.8) scale(0.4)">
+    <rect x="56" y="40" width="6" height="44" fill="#4B5352" />
+    <rect x="40" y="82" width="38" height="6" rx="2" fill="#4B5352" />
+    <rect x="24" y="22" width="56" height="26" rx="6" fill="#3C4C6E" transform="rotate(-10 52 35)" />
+    <rect x="74" y="20" width="16" height="20" rx="3" fill="#2B3036" transform="rotate(-10 52 35)" />
+    <circle cx="86" cy="27" r="7" fill="#F2B24C" />
+    <circle cx="86" cy="27" r="3" fill="#23272A" />
+    <circle cx="34" cy="34" r="3" fill="#D6452F" />
+  </g>,
+  compass: () => <g transform="translate(0 4.8) scale(0.4)">
+    <circle cx="60" cy="50" r="36" fill="#3C4C6E" />
+    <circle cx="60" cy="50" r="29" fill="#F3E9D2" />
+    <rect x="56" y="8" width="8" height="8" rx="2" fill="#3C4C6E" />
+    <polygon points="60,26 66,50 54,50" fill="#D6452F" />
+    <polygon points="60,74 66,50 54,50" fill="#A39C89" />
+    <circle cx="60" cy="50" r="4" fill="#23272A" />
+  </g>,
+  blurr: () => <g transform="translate(0 4.8) scale(0.4)">
+    <rect x="14" y="14" width="92" height="62" rx="6" fill="#23272A" />
+    <rect x="20" y="20" width="80" height="50" rx="2" fill="#3C4C6E" />
+    {[0, 1, 2].flatMap(r => [0, 1, 2].map(c => <rect key={`${r}${c}`} x={44 + c * 10} y={30 + r * 10} width="10" height="10" fill={r === 1 && c === 1 ? '#E4E6DF' : (r + c) % 2 ? '#A39C89' : '#C9C3B3'} />))}
+    <circle cx="94" cy="26" r="3" fill="#D6452F" />
+    <rect x="50" y="76" width="20" height="8" fill="#4B5352" />
+  </g>,
+  solari: () => <g transform="translate(0 4.8) scale(0.4)">
+    <rect x="10" y="36" width="100" height="6" rx="3" fill="#23272A" />
+    <rect x="16" y="36" width="38" height="26" rx="10" fill="#F2B24C" />
+    <rect x="66" y="36" width="38" height="26" rx="10" fill="#F2B24C" />
+    <rect x="22" y="42" width="12" height="6" rx="3" fill="#F8D48F" />
+    <rect x="72" y="42" width="12" height="6" rx="3" fill="#F8D48F" />
+    <rect x="52" y="64" width="16" height="12" rx="2" fill="#3C4C6E" />
+    <circle cx="60" cy="70" r="3" fill="#7FD38B" />
+    <path d="M32 22 Q60 6 88 22" stroke="#A39C89" strokeWidth="4" fill="none" strokeLinecap="round" />
+  </g>,
+  platformer: () => <g transform="translate(0 4.8) scale(0.4)">
+    <rect x="6" y="74" width="40" height="10" fill="#2E4A3A" /><rect x="6" y="70" width="40" height="4" fill="#7FD38B" />
+    <rect x="58" y="54" width="26" height="10" fill="#2E4A3A" /><rect x="58" y="50" width="26" height="4" fill="#7FD38B" />
+    <rect x="92" y="34" width="22" height="10" fill="#2E4A3A" /><rect x="92" y="30" width="22" height="4" fill="#7FD38B" />
+    <rect x="22" y="54" width="12" height="16" fill="#3C4C6E" />
+    <rect x="22" y="46" width="12" height="10" fill="#F3E9D2" />
+    <rect x="29" y="49" width="3" height="3" fill="#23272A" />
+    <path d="M34 48 Q52 24 66 42" stroke="#F2B24C" strokeWidth="3" fill="none" strokeDasharray="4 4" />
+    <rect x="100" y="18" width="4" height="12" fill="#4B5352" /><polygon points="104,18 114,22 104,26" fill="#D6452F" />
+  </g>,
   snake: () => sprite(SNAKE),
   bossrush: () => sprite(CREEPER),
 }
